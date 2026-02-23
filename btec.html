@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج BTEC - مدرسة رابعة العدوية الثانوية للبنات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body{background:#ffffff;color:#333;line-height:1.9;}
+
+/* Header */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#4a148c;
+color:white;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-container img{
+height:55px;
+max-width:70px;
+object-fit:contain;
+border-radius:10px;
+transition:0.3s;
+}
+
+.logo-container img:hover{
+transform:scale(1.1);
+}
+
+header h1{
+margin-right:15px;
+font-size:20px;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+/* Links */
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+font-weight:600;
+transition:0.3s;
+}
+nav a:hover{color:#ffca28;}
+
+/* Dropdown */
+.dropdown{
+position:relative;
+display:inline-block;
+}
+
+.dropbtn{
+background:none;
+border:none;
+color:white;
+font-weight:600;
+cursor:pointer;
+font-size:16px;
+padding:0 10px;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background-color:white;
+min-width:180px;
+box-shadow:0 8px 16px rgba(0,0,0,0.2);
+border-radius:8px;
+z-index:1001;
+right:0; /* القائمة تظهر من اليمين */
+}
+
+.dropdown-content a{
+color:#333;
+padding:12px 20px;
+text-decoration:none;
+display:block;
+font-weight:500;
+}
+
+.dropdown-content a:hover{
+background-color:#f1f1f1;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+}
+
+/* Hero */
+.hero{
+margin-top:90px;
+background:#f3e5f5;
+padding:100px 20px;
+text-align:center;
+}
+
+.hero h2{color:#4a148c;font-size:38px;margin-bottom:15px;}
+
+/* Section general styles */
+.section{
+padding:80px 10%;
+max-width:1200px;
+margin:auto;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:40px;
+color:#4a148c;
+position:relative;
+}
+
+.section h2::after{
+content:"";
+width:80px;
+height:4px;
+background:#ffca28;
+display:block;
+margin:15px auto 0;
+border-radius:2px;
+}
+
+/* Card */
+.card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+margin-bottom:30px;
+border-top:5px solid #4a148c;
+transition:0.3s;
+}
+.card:hover{transform:translateY(-5px);}
+
+ul{padding-right:20px;}
+ul li{margin-bottom:10px;}
+
+/* Timeline */
+.timeline{border-right:4px solid #4a148c;padding-right:20px;}
+.timeline-step{margin-bottom:30px;position:relative;}
+.timeline-step::before{
+content:"";
+position:absolute;
+right:-12px;
+top:5px;
+width:20px;
+height:20px;
+background:#ffca28;
+border-radius:50%;
+}
+
+/* Grades */
+.grades{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.grade-box{
+background:#fafafa;
+padding:25px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+.grade-box:hover{transform:scale(1.05);}
+
+.grade-circle{
+width:70px;
+height:70px;
+border-radius:50%;
+margin:0 auto 15px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:28px;
+font-weight:bold;
+}
+
+.d{background:#2e7d32;}
+.m{background:#1565c0;}
+.b{background:#f9a825;}
+.y{background:#c62828;}
+
+/* FAQ */
+.faq-item{
+background:white;
+border-radius:12px;
+margin-bottom:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+overflow:hidden;
+}
+.faq-question{
+padding:20px;
+cursor:pointer;
+font-weight:bold;
+background:#f3e5f5;
+}
+.faq-answer{
+max-height:0;
+overflow:hidden;
+transition:max-height 0.4s ease;
+padding:0 20px;
+}
+.faq-item.active .faq-answer{
+max-height:1000px;
+padding:20px;
+}
+
+@media(max-width:768px){
+.hero h2{font-size:26px;}
+header{flex-direction:column;padding:15px;}
+.logo-container{justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+header h1{margin-right:0;margin-top:10px;text-align:center;}
+nav{flex-direction:column;align-items:flex-start;}
+nav a, .dropbtn{margin:5px 0;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="v.png" alt="الشعار الرئيسي للمدرسة">
+    <img src="t.jpg" alt="الشعار الثاني">
+    <img src="logo.jpg" alt="الشعار الثالث">
+    <h1>مدرسة رابعة العدوية الثانوية للبنات</h1>
+  </div>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="#">برنامج BTEC</a>
+
+    <!-- القائمة المنسدلة للتخصصات -->
+    <div class="dropdown">
+      <button class="dropbtn">التخصصات <i class="fa-solid fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="it.html">تكنولوجيا المعلومات</a>
+        <a href="beauty.html">الشعر والجمال</a>
+        <a href="business.html">إدارة الأعمال</a>
+      </div>
+    </div>
+
+  </nav>
+</header>
+
+<section class="hero">
+<h2>برنامج BTEC</h2>
+<p>مسار أكاديمي مهني متكامل يجمع بين المعرفة النظرية والتطبيق العملي لإعداد طالبات قادرات على التميز في الجامعة وسوق العمل.</p>
+</section>
+
+<div class="section">
+
+<h2>ما هو نظام BTEC؟</h2>
+<div class="card">
+<p>
+برنامج BTEC هو نظام تعليمي بريطاني مهني يركز على التطبيق العملي وربط المعرفة الأكاديمية بمتطلبات سوق العمل.
+يعتمد البرنامج على تنمية المهارات الحقيقية من خلال المشاريع ودراسات الحالة والعمل التعاوني.
+</p>
+<p>
+تحصل الطالبة على شهادة الدراسة الثانوية العامة الأردنية – المسار التقني،
+إضافة إلى شهادة BTEC المعتمدة دولياً.
+</p>
+</div>
+
+<h2>لماذا تختار برنامج BTEC؟</h2>
+<div class="card">
+<ul>
+<li>تعليم مرتبط بسوق العمل الحديث.</li>
+<li>تقييم مستمر يعتمد على الأداء العملي.</li>
+<li>تنمية مهارات القيادة والعمل الجماعي.</li>
+<li>إمكانية الالتحاق بالجامعات داخل الأردن وخارجها.</li>
+<li>بيئة تعليمية داعمة وإرشاد فردي.</li>
+</ul>
+</div>
+
+<h2>BTEC في إدارة الأعمال</h2>
+<div class="card">
+<ul>
+<li>التسويق وفهم المستهلكين.</li>
+<li>الإدارة المالية وإعداد الميزانيات.</li>
+<li>الموارد البشرية والسلوك التنظيمي.</li>
+<li>استراتيجيات الأعمال والريادة.</li>
+</ul>
+</div>
+
+<h2>BTEC في تكنولوجيا المعلومات</h2>
+<div class="card">
+<ul>
+<li>البرمجة وتطوير البرمجيات.</li>
+<li>الشبكات والأمن السيبراني.</li>
+<li>تحليل البيانات وقواعد البيانات.</li>
+<li>تطوير تطبيقات الويب والهواتف.</li>
+</ul>
+</div>
+
+<h2>منهجية التدريس</h2>
+<div class="card timeline">
+<div class="timeline-step">
+<h4>التعلم القائم على المشاريع</h4>
+<p>حل مشكلات واقعية في الأعمال والتكنولوجيا.</p>
+</div>
+<div class="timeline-step">
+<h4>التعلم المدمج</h4>
+<p>الجمع بين الصف والمنصات الرقمية.</p>
+</div>
+<div class="timeline-step">
+<h4>دراسات حالة واقعية</h4>
+<p>تحليل مواقف حقيقية من سوق العمل.</p>
+</div>
+<div class="timeline-step">
+<h4>تنمية المهارات الشخصية</h4>
+<p>تعزيز القيادة والتواصل والثقة.</p>
+</div>
+</div>
+
+<h2>أساليب التقييم</h2>
+<div class="card">
+<ul>
+<li>التقييم يعتمد على المشاريع والمهام العملية.</li>
+<li>لا توجد امتحانات نهائية تقليدية مكتوبة.</li>
+<li>بناء ملف إنجاز (Portfolio).</li>
+<li>تغذية راجعة فردية مستمرة.</li>
+</ul>
+
+<div class="grades">
+
+<div class="grade-box">
+<div class="grade-circle d">D</div>
+<h4>Distinction</h4>
+<p>درجة الامتياز.</p>
+</div>
+
+<div class="grade-box">
+<div class="grade-circle m">M</div>
+<h4>Merit</h4>
+<p>درجة التفوق.</p>
+</div>
+
+<div class="grade-box">
+<div class="grade-circle b">B</div>
+<h4>Pass</h4>
+<p>درجة النجاح.</p>
+</div>
+
+<div class="grade-box">
+<div class="grade-circle y">Y</div>
+<h4>Fail</h4>
+<p>رسوب.</p>
+</div>
+
+</div>
+</div>
+
+<h2>الأسئلة الشائعة</h2>
+
+<div class="faq-item">
+<div class="faq-question">هل يمكن للطالب ان يلتحق في الجامعات الحكومية والخاصة؟</div>
+<div class="faq-answer">نعم يمكن للطلاب من التقدم الى الجامعات الحكومية والخاصة.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كيف يُحسب معدل التوجيهي للطالب؟</div>
+<div class="faq-answer">
+%70 من علامات الواجبات والمشاريع من المستوى الثالث،
+و %30 من علامات الامتحان الوطني.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">هل يمكن للطلبة متابعة دراستهم في الخارج؟</div>
+<div class="faq-answer">
+نعم. الشهادة معترف بها دولياً.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">هل يحصل الطلبة على شهادة من Pearson؟</div>
+<div class="faq-answer">
+نعم، يحصل الطلبة على شهادة BTEC المعتمدة.
+</div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll(".faq-question").forEach(q=>{
+  q.addEventListener("click",()=>{
+    q.parentElement.classList.toggle("active");
+  });
+});
+</script>
+
+</body>
+</html>
+

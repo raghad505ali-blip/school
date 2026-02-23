@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فن وتصميم - مدرسة رابعة العدوية الثانوية للبنات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body{background:#ffffff;color:#333;line-height:1.9;}
+
+/* Header */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#4a148c;
+color:white;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-container img{
+height:55px;
+max-width:70px;
+object-fit:contain;
+border-radius:10px;
+transition:0.3s;
+}
+
+.logo-container img:hover{
+transform:scale(1.1);
+}
+
+header h1{
+margin-right:15px;
+font-size:20px;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+/* Links */
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+font-weight:600;
+transition:0.3s;
+}
+nav a:hover{color:#ffca28;}
+
+/* Dropdown */
+.dropdown{
+position:relative;
+display:inline-block;
+}
+
+.dropbtn{
+background:none;
+border:none;
+color:white;
+font-weight:600;
+cursor:pointer;
+font-size:16px;
+padding:0 10px;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background-color:white;
+min-width:180px;
+box-shadow:0 8px 16px rgba(0,0,0,0.2);
+border-radius:8px;
+z-index:1001;
+right:0; /* القائمة تظهر من اليمين */
+}
+
+.dropdown-content a{
+color:#333;
+padding:12px 20px;
+text-decoration:none;
+display:block;
+font-weight:500;
+}
+
+.dropdown-content a:hover{
+background-color:#f1f1f1;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+}
+
+/* Hero */
+.hero{
+position:relative;
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+.hero-video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:0;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+padding:0 20px;
+}
+
+.hero h2{
+color:white;
+font-size:38px;
+margin-bottom:15px;
+text-shadow:2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero p{
+color:white;
+font-size:20px;
+text-shadow:1px 1px 6px rgba(0,0,0,0.7);
+}
+
+/* Section */
+.section{
+padding:80px 10%;
+max-width:1200px;
+margin:auto;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:40px;
+color:#ad1457;
+position:relative;
+}
+
+.section h2::after{
+content:"";
+width:80px;
+height:4px;
+background:#ffca28;
+display:block;
+margin:15px auto 0;
+border-radius:2px;
+}
+
+/* Card */
+.card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+margin-bottom:30px;
+border-top:5px solid #ad1457;
+transition:0.3s;
+}
+.card:hover{transform:translateY(-5px);}
+
+/* Grid skills */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.skill-box{
+background:#fafafa;
+padding:25px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.skill-box i{
+font-size:35px;
+color:#ad1457;
+margin-bottom:15px;
+}
+
+.skill-box:hover{
+transform:scale(1.05);
+}
+
+/* Gallery */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-bottom:60px;
+}
+
+.gallery img{
+width:100%;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* FAQ */
+.faq-item{
+background:white;
+border-radius:12px;
+margin-bottom:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+overflow:hidden;
+}
+
+.faq-question{
+padding:20px;
+cursor:pointer;
+font-weight:bold;
+background:#fce4ec;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+transition:max-height 0.4s ease;
+padding:0 20px;
+}
+
+.faq-item.active .faq-answer{
+max-height:1000px;
+padding:20px;
+}
+
+@media(max-width:768px){
+.hero h2{font-size:26px;}
+header{flex-direction:column;padding:15px;}
+.logo-container{justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+header h1{margin-right:0;margin-top:10px;text-align:center;}
+nav{flex-direction:column;align-items:flex-start;}
+nav a, .dropbtn{margin:5px 0;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="v.png" alt="الشعار الرئيسي للمدرسة">
+    <img src="t.jpg" alt="الشعار الثاني">
+    <img src="logo.jpg" alt="الشعار الثالث">
+    <h1>مدرسة رابعة العدوية الثانوية للبنات</h1>
+  </div>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="btec.html">برنامج BTEC</a>
+
+    <!-- القائمة المنسدلة للتخصصات -->
+    <div class="dropdown">
+      <button class="dropbtn">التخصصات <i class="fa-solid fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="it.html">تكنولوجيا المعلومات</a>
+        <a href="beauty.html">الشعر والجمال</a>
+        <a href="business.html">إدارة الأعمال</a>
+        <a href="art.html">فن وتصميم</a>
+      </div>
+    </div>
+
+  </nav>
+</header>
+
+<section class="hero">
+<video autoplay muted loop playsinline class="hero-video">
+<source src="ggg.mp4" type="video/mp4">
+</video>
+<div class="hero-content">
+<h2>مسار فن وتصميم</h2>
+<p>مساحة للإبداع والابتكار وتنمية الحس الفني والمهارات العملية.</p>
+</div>
+</section>
+
+<div class="section">
+
+<h2>عن المسار</h2>
+<div class="card">
+<p>
+يهدف مسار فن وتصميم إلى تنمية الإبداع لدى الطالبات وتطوير مهاراتهن في التفكير البصري والتعبير الفني.
+يعتمد البرنامج على التطبيق العملي والمشاريع الفنية التي تعكس شخصية الطالبة وأفكارها.
+</p>
+<p>
+تتعلم الطالبة كيفية تحويل الأفكار إلى أعمال فنية متكاملة باستخدام أدوات وتقنيات حديثة.
+</p>
+</div>
+
+<h2>المهارات التي تكتسبها الطالبة</h2>
+
+<div class="grid">
+<div class="skill-box">
+<i class="fa-solid fa-palette"></i>
+<h4>الرسم والتلوين</h4>
+<p>تنمية المهارات الفنية باستخدام تقنيات متنوعة.</p>
+</div>
+
+<div class="skill-box">
+<i class="fa-solid fa-pen-ruler"></i>
+<h4>التصميم الجرافيكي</h4>
+<p>إنتاج تصاميم احترافية باستخدام برامج حديثة.</p>
+</div>
+
+<div class="skill-box">
+<i class="fa-solid fa-camera"></i>
+<h4>التصوير الفوتوغرافي</h4>
+<p>إتقان أساسيات التصوير والإخراج الفني.</p>
+</div>
+
+<div class="skill-box">
+<i class="fa-solid fa-lightbulb"></i>
+<h4>التفكير الإبداعي</h4>
+<p>ابتكار أفكار جديدة وحلول تصميمية مميزة.</p>
+</div>
+</div>
+
+<h2>نماذج من أعمال الطالبات</h2>
+<div class="gallery">
+<img src="clay1.jpg.jpeg">
+<img src="clay3.jpg.jpeg">
+<img src="clay4.jpg.jpeg">
+</div>
+
+<h2>التصوير الفوتوغرافي</h2>
+<p style="text-align:center; max-width:900px; margin:0 auto 40px auto; color:#555; font-size:18px;">
+جلسات تدريبية إبداعية وتعلم طريقة التصوير بالطبيعة وكيفية ضبط إعدادات الكاميرا أثناء التصوير الخارجي مع طالبات عاشر قسم الفن والتصميم في مادة التصوير الفوتوغرافي.
+</p>
+<div class="gallery">
+<img src="S1.jpeg">
+<img src="S2.jpeg">
+<img src="S3.jpeg">
+<img src="S5.jpeg">
+<img src="S6.jpeg">
+</div>
+
+<h2>التصميم الجرافيكي – حملة توعوية</h2>
+<p style="text-align:center; max-width:900px; margin:0 auto 40px auto; color:#555; font-size:18px;">
+تم الاطلاع على طريقة حل الواجبات ومتابعة تصاميم الطالبات المميزة في واجب حملة توعوية عن استهلاك الطاقة بمادة التصميم الجرافيكي 💡🎨
+</p>
+<div class="gallery">
+<img src="u.jpeg">
+<img src="u1.jpeg">
+<img src="u3.jpeg">
+</div>
+
+<h2>نشاط إعادة التدوير</h2>
+<p style="text-align:center; max-width:950px; margin:0 auto 40px auto; color:#555; font-size:18px;">
+بتوجيهات من مديرة المدرسة القائدة التربوية كوثر وريكات قامت المعلمة سوزان بنات مع طالبات الفن والتصميم بنشاط (إعادة التدوير)،
+حيث أبدعت الطالبات باستغلال المواد الأولية المتوفرة وإنتاج قطع فنية مميزة تعكس روح الإبداع والمسؤولية البيئية.
+</p>
+<div class="gallery">
+<img src="y1.jpeg">
+<img src="y2.jpeg">
+<img src="y3.jpeg">
+<img src="y4.jpeg">
+<img src="y5.jpeg">
+<img src="y6.jpeg">
+<img src="y7.jpeg">
+<img src="y8.jpeg">
+</div>
+
+<h2>الأسئلة الشائعة</h2>
+
+<div class="faq-item">
+<div class="faq-question">هل يحتاج المسار إلى موهبة مسبقة؟</div>
+<div class="faq-answer">
+يفضل وجود اهتمام بالفن، لكن يتم تطوير المهارات من خلال التدريب والممارسة.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">هل يمكن دراسة تخصصات فنية في الجامعة؟</div>
+<div class="faq-answer">
+نعم، يمكن متابعة تخصصات مثل التصميم الجرافيكي، الفنون الجميلة، الإعلام المرئي وغيرها.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">هل يعتمد المسار على المشاريع؟</div>
+<div class="faq-answer">
+نعم، يتم تقييم الطالبة من خلال مشاريع عملية وملف إنجاز فني.
+</div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll(".faq-question").forEach(q=>{
+q.addEventListener("click",()=>{
+q.parentElement.classList.toggle("active");
+});
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+

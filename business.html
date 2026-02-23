@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة أعمال - مدرسة رابعة العدوية الثانوية للبنات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body{background:#ffffff;color:#333;line-height:1.9;}
+
+/* Header */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#4a148c;
+color:white;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-container img{
+height:55px;
+max-width:70px;
+object-fit:contain;
+border-radius:10px;
+transition:0.3s;
+}
+
+.logo-container img:hover{
+transform:scale(1.1);
+}
+
+header h1{
+margin-right:15px;
+font-size:20px;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+/* Links */
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+font-weight:600;
+transition:0.3s;
+}
+nav a:hover{color:#ffca28;}
+
+/* Dropdown */
+.dropdown{
+position:relative;
+display:inline-block;
+}
+
+.dropbtn{
+background:none;
+border:none;
+color:white;
+font-weight:600;
+cursor:pointer;
+font-size:16px;
+padding:0 10px;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background-color:white;
+min-width:180px;
+box-shadow:0 8px 16px rgba(0,0,0,0.2);
+border-radius:8px;
+z-index:1001;
+right:0; /* القائمة تظهر من اليمين */
+}
+
+.dropdown-content a{
+color:#333;
+padding:12px 20px;
+text-decoration:none;
+display:block;
+font-weight:500;
+}
+
+.dropdown-content a:hover{
+background-color:#f1f1f1;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+}
+
+/* Hero Video */
+.hero{
+position:relative;
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+overflow:hidden;
+margin-top:90px;
+}
+
+.hero-video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:0;
+}
+
+.hero-overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+z-index:1;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+padding:0 20px;
+}
+
+.hero h2{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+}
+
+/* Section */
+.section{
+padding:80px 10%;
+max-width:1200px;
+margin:auto;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:40px;
+color:#1565c0;
+position:relative;
+}
+
+.section h2::after{
+content:"";
+width:80px;
+height:4px;
+background:#ffca28;
+display:block;
+margin:15px auto 0;
+border-radius:2px;
+}
+
+/* Card */
+.card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+margin-bottom:30px;
+border-top:5px solid #1565c0;
+transition:0.3s;
+}
+.card:hover{transform:translateY(-5px);}
+
+/* Grid */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.box{
+background:#fafafa;
+padding:25px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.box i{
+font-size:35px;
+color:#1565c0;
+margin-bottom:15px;
+}
+
+.box:hover{
+transform:scale(1.05);
+}
+
+/* Media grid for activities */
+.media-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.media-grid img,
+.media-grid video{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.media-grid img:hover{transform:scale(1.05);}
+
+/* Footer */
+footer{background:#4a148c;color:white;text-align:center;padding:25px;font-size:14px;margin-top:60px;}
+
+@media(max-width:768px){
+.hero h2{font-size:26px;}
+header{flex-direction:column;padding:15px;}
+.logo-container{justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+header h1{margin-right:0;margin-top:10px;text-align:center;}
+nav{flex-direction:column;align-items:flex-start;}
+nav a, .dropbtn{margin:5px 0;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="v.png" alt="الشعار الرئيسي للمدرسة">
+    <img src="t.jpg" alt="الشعار الثاني">
+    <img src="logo.jpg" alt="الشعار الثالث">
+    <h1>مدرسة رابعة العدوية الثانوية للبنات</h1>
+  </div>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="btec.html">برنامج BTEC</a>
+
+    <!-- القائمة المنسدلة للتخصصات -->
+    <div class="dropdown">
+      <button class="dropbtn">التخصصات <i class="fa-solid fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="it.html">تكنولوجيا المعلومات</a>
+        <a href="beauty.html">الشعر والجمال</a>
+        <a href="business.html">إدارة الأعمال</a>
+        <a href="art.html">فن وتصميم</a>
+      </div>
+    </div>
+
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="PP.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h2>مسار إدارة الأعمال</h2>
+    <p>بناء قيادات المستقبل وتنمية المهارات الريادية والإدارية.</p>
+  </div>
+</section>
+
+<div class="section">
+
+<h2>عن المسار</h2>
+<div class="card">
+<p>
+يهدف مسار إدارة الأعمال إلى إعداد طالبات قادرات على فهم بيئة الأعمال الحديثة
+واكتساب المهارات اللازمة لإدارة المشاريع واتخاذ القرارات بثقة وكفاءة.
+</p>
+<p>
+يعتمد المسار على التطبيق العملي، ودراسة حالات واقعية من سوق العمل،
+وتنمية مهارات القيادة والعمل الجماعي.
+</p>
+</div>
+
+<h2>المهارات التي تكتسبها الطالبة</h2>
+<div class="grid">
+
+<div class="box">
+<i class="fa-solid fa-chart-line"></i>
+<h4>التسويق</h4>
+<p>تحليل السوق وفهم سلوك المستهلك وبناء الحملات التسويقية.</p>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-coins"></i>
+<h4>الإدارة المالية</h4>
+<p>إعداد الميزانيات وفهم أساسيات المحاسبة وإدارة التكاليف.</p>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-users"></i>
+<h4>الموارد البشرية</h4>
+<p>إدارة فرق العمل وتنمية مهارات التواصل والقيادة.</p>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-lightbulb"></i>
+<h4>ريادة الأعمال</h4>
+<p>تأسيس المشاريع الصغيرة وتطوير الأفكار الريادية.</p>
+</div>
+
+</div>
+
+<h2>الفرص المستقبلية</h2>
+<div class="card">
+<ul>
+<li>دراسة إدارة الأعمال في الجامعات.</li>
+<li>التسويق الرقمي.</li>
+<li>المحاسبة والعلوم المالية.</li>
+<li>إدارة المشاريع.</li>
+<li>ريادة الأعمال وإنشاء مشاريع خاصة.</li>
+</ul>
+</div>
+
+<!-- ===== الأنشطة العملية الجديدة ===== -->
+
+<h2>📌 محاضرة أسباب فشل الأعمال</h2>
+<div class="card">
+<p>
+نظّم قسم إدارة الأعمال محاضرة قيّمة بعنوان “أسباب فشل الأعمال”، ألقاها المحاضر الدكتور سري عواد، واستهدف اللقاء توعية الطلبة بأهم الأسباب التي تؤدي لفشل المشاريع وكيفية التعامل معها في بيئة العمل الواقعية.
+</p>
+</div>
+<div class="media-grid">
+<img src="r1.jpeg">
+<img src="r2.jpeg">
+<img src="r7.jpeg">
+</div>
+
+<h2>📌 أدوات الترويج والتخطيط التسويقي</h2>
+<div class="card">
+<p>
+تخصص إدارة أعمال بشرح موضوع أدوات الترويج من مادة الخطة التسويقية لطالبات الصف العاشر، بهدف تعريفهن بعالم التسويق وكيفية التخطيط للحملات الترويجية بطريقة إبداعية وممتعة 💡🎯
+هذا النشاط يعزز مهارات العرض والثقة بالنفس لدى الطالبات.
+</p>
+</div>
+<div class="media-grid">
+<img src="q1.jpeg">
+<img src="q2.jpeg">
+<img src="q3.jpeg">
+</div>
+
+<h2>📌 إطلاق مشاريع خاصة ودراسة السوق</h2>
+<div class="card">
+<p>
+قامت طالبات أول أعمال بإطلاق أفكار لمشاريع خاصة، وبيان دراسة أبحاث السوق والتخطيط لإطلاق المنتج، والجدول الزمني، وجدول التكاليف، والمزيج الترويجي والتسويقي.
+</p>
+</div>
+<div class="media-grid">
+<img src="o1.jpeg">
+<img src="o2.jpeg">
+<img src="o3.jpeg">
+</div>
+
+<h2>📌 استراتيجية الطالب المعلم</h2>
+<div class="card">
+<p>
+قامت طالبات الصف العاشر أعمال بتنفيذ استراتيجية (الطالب المعلم) وتطبيقها باختيارات من متعدد والقرعة، مع تطبيق تقنيات العرض والترويج البصري واستخدام التكنولوجيا الحديثة.
+</p>
+</div>
+<div class="media-grid">
+<img src="l1.jpeg">
+<img src="l2.jpeg">
+<img src="l3.jpeg">
+</div>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

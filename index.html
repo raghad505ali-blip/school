@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرسة رابعة العدوية الثانوية للبنات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body{background:#f9f7fb;color:#333;line-height:1.8;}
+
+/* ===== الهيدر ===== */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#58187e;
+color:white;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.logo-container{display:flex;align-items:center;gap:15px;}
+.logo-container img{
+height:55px;
+max-width:70px;
+object-fit:contain;
+background:white;
+padding:4px;
+border-radius:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:600;
+transition:0.3s;
+}
+nav a:hover{color:#ffd54f;}
+
+/* ===== القائمة المنسدلة للتخصصات ===== */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 15px;
+  font-size: 16px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: #58187e;
+  min-width: 180px;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  z-index: 1001;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: block;
+  transition: 0.2s;
+}
+
+.dropdown-content a:hover {
+  background-color: #440f6a;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropbtn {
+  color: #ffd54f;
+}
+
+/* ===== الهيرو ===== */
+.hero{
+margin-top:90px;
+height:85vh;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('e.png'); /* صورة الهيرو */
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero h2{font-size:40px;margin-bottom:20px;}
+.hero p{font-size:20px;}
+
+/* ===== قسم المديرة ===== */
+.principal{
+padding:100px 40px;
+background:#f3e5f5;
+}
+
+.principal-container{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.principal-image img{
+width:280px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.principal-text{
+max-width:600px;
+}
+
+.principal-text h2{
+color:#6a1b9a;
+margin-bottom:10px;
+}
+
+.principal-text h3{
+color:#58187e;
+margin-bottom:20px;
+}
+
+/* ===== التخصصات الدائرية ===== */
+.specialties{
+padding:100px 40px;
+text-align:center;
+background:white;
+}
+
+.specialties h2{
+color:#6a1b9a;
+margin-bottom:50px;
+}
+
+.circle-container{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.circle{
+width:160px;
+height:160px;
+border-radius:50%;
+background:#f3e5f5;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+color:#58187e;
+font-weight:bold;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.circle i{
+font-size:35px;
+margin-bottom:10px;
+}
+
+.circle:hover{
+background:#58187e;
+color:white;
+transform:translateY(-8px);
+}
+
+/* ===== قسم الفيديوهات ===== */
+.videos{
+padding:100px 40px;
+text-align:center;
+background:#f9f7fb;
+}
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.video-card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.video-card video{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.video-content{padding:15px;}
+.video-content h4{color:#58187e;margin-bottom:10px;}
+
+/* ===== استجابة ===== */
+@media(max-width:768px){
+header{flex-direction:column;padding:15px 20px;}
+.hero h2{font-size:26px;}
+.principal-container{flex-direction:column;gap:30px;}
+.dropdown { width:100%; text-align:center; }
+.dropdown-content { right:auto; left:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== الهيدر ===== -->
+<header>
+<div class="logo-container">
+  <img src="v.png" alt="الشعار الرئيسي للمدرسة">
+  <img src="t.jpg" alt="الشعار الثاني">
+  <img src="logo.jpg" alt="الشعار الثالث">
+  <h1>مدرسة رابعة العدوية الثانوية للبنات</h1>
+</div>
+
+<nav>
+<a href="#">الرئيسية</a>
+<a href="btec.html">برنامج BTEC</a>
+
+<!-- القائمة المنسدلة للتخصصات -->
+<div class="dropdown">
+  <button class="dropbtn">التخصصات <i class="fa-solid fa-caret-down"></i></button>
+  <div class="dropdown-content">
+    <a href="it.html">تكنولوجيا المعلومات</a>
+    <a href="beauty.html">الشعر والجمال</a>
+    <a href="business.html">إدارة الأعمال</a>
+    <a href="art.html">فن وتصميم</a>
+  </div>
+</div>
+</nav>
+</header>
+
+<!-- ===== الهيرو ===== -->
+<section class="hero">
+<div>
+<h2>نحو مستقبل أكاديمي ومهني متميز</h2>
+<p>نظام التعليم البريطاني BTEC بإدارة السيدة كوثر الأوريكات</p>
+</div>
+</section>
+
+<!-- ===== قسم المديرة ===== -->
+<section class="principal">
+<div class="principal-container">
+
+<div class="principal-image">
+<img src="manager.jpg.jpeg" alt="المديرة كوثر وريكات">
+</div>
+
+<div class="principal-text">
+<h2>مديرة المدرسة</h2>
+<h3>السيدة كوثر وريكات</h3>
+<p>
+تتولى السيدة كوثر وريكات إدارة مدرسة رابعة العدوية الثانوية للبنات،
+وتسعى دائماً إلى تطوير البيئة التعليمية وتعزيز التميز الأكاديمي والمهني
+من خلال تطبيق نظام التعليم البريطاني BTEC، ودعم الطالبات لبناء
+شخصيات قيادية قادرة على الإبداع والنجاح في سوق العمل.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- ===== التخصصات ===== -->
+<section class="specialties">
+<h2>تخصصاتنا</h2>
+
+<div class="circle-container">
+
+<a href="art.html" class="circle">
+<i class="fa-solid fa-palette"></i>
+فن وتصميم
+</a>
+
+<a href="business.html" class="circle">
+<i class="fa-solid fa-briefcase"></i>
+إدارة أعمال
+</a>
+
+<a href="it.html" class="circle">
+<i class="fa-solid fa-laptop-code"></i>
+تكنولوجيا المعلومات
+</a>
+
+<a href="beauty.html" class="circle">
+<i class="fa-solid fa-scissors"></i>
+الشعر والجمال
+</a>
+
+</div>
+</section>
+
+<!-- ===== الفيديوهات ===== -->
+<section class="videos">
+<h2>فيديوهات المدرسة</h2>
+
+<div class="video-grid">
+
+<div class="video-card">
+<video src="success.mp4.mp4" controls></video>
+<div class="video-content">
+<h4>قصص النجاح</h4>
+<p>إنجازات الطالبات في التطبيقات البيئية وتصميم الألعاب.</p>
+</div>
+</div>
+
+<div class="video-card">
+<video src="tt.mp4.mp4" controls></video>
+<div class="video-content">
+<h4>الكشافة</h4>
+<p>الكشافة تعزز شخصية الطالبة وتنظم العمل المدرسي.</p>
+</div>
+</div>
+
+<div class="video-card">
+<video src="hh.mp4" controls></video>
+<div class="video-content">
+<h4>الاحتفالات الوطنية</h4>
+<p>المدرسة تشارك في المناسبات الوطنية والدينية.</p>
+</div>
+</div>
+
+<div class="video-card">
+<video src="ccc.mp4" controls></video>
+<div class="video-content">
+<h4>لماذا BTEC؟</h4>
+<p>نظام عملي يركز على المهارات ويؤهل الطالبات لسوق العمل.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+</body>
+</html>
